@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: todo-frontend
+  description: React frontend for todo management
+  annotations:
+    backstage.io/kubernetes-id: todo-frontend
+    backstage.io/kubernetes-namespace: default
+  tags:
+    - react
+    - frontend
+    - typescript
+  links:
+    - url: http://localhost:3000
+      title: Application
+      icon: web
+spec:
+  type: website
+  lifecycle: experimental
+  owner: user:guest
+  system: todo-system
+  consumesApis:
+    - todo-api

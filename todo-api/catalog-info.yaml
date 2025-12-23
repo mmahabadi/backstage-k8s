@@ -1,0 +1,54 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: todo-api
+  description: Node.js REST API for managing todos
+  annotations:
+    backstage.io/kubernetes-id: todo-api
+    backstage.io/kubernetes-namespace: default
+  tags:
+    - nodejs
+    - rest-api
+    - backend
+  links:
+    - url: http://localhost:3001/health
+      title: Health Check
+      icon: dashboard
+    - url: http://localhost:3001/metrics  
+      title: Metrics
+      icon: monitoring
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
+  system: todo-system
+  providesApis:
+    - todo-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: todo-api
+  description: Todo management API
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:guest
+  system: todo-system
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Todo API
+      version: 1.0.0
+    paths:
+      /api/todos:
+        get:
+          summary: Get all todos
+        post:
+          summary: Create a new todo
+      /health:
+        get:
+          summary: Health check
+      /metrics:
+        get:
+          summary: Application metrics

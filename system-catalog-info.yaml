@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: todo-system
+  description: Complete todo management application with API and frontend
+  tags:
+    - learning
+    - demo
+    - fullstack
+spec:
+  owner: user:guest
